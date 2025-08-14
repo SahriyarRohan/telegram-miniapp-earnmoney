@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Earn Money</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root { --accent: #00bfa6; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg,#c9d6ff,#e2e2e2);
+      color: #111;
+      display: flex;
+      min-height: 100dvh;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      width: min(560px, 92vw);
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    .media {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      display: block;
+    }
+    .body { padding: 22px; text-align: center; }
+    h1 { margin: 8px 0 6px; font-size: 1.6rem; }
+    p { margin: 0 0 16px; opacity: .85; }
+    button {
+      appearance: none;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+    button:active { transform: translateY(1px); }
+    .note { font-size: .85rem; opacity: .7; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img class="media" src="./earn-money.jpg" alt="Earn Money" />
+    <div class="body">
+      <h1>Welcome to <strong>Earn Money</strong></h1>
+      <p>Tap the button below to start and we'll notify your bot instantly.</p>
+      <button id="cta">Start Earning</button>
+      <div class="note">Runs inside Telegram as a Mini App.</div>
+    </div>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    document.getElementById('cta').addEventListener('click', () => {
+      try {
+        tg.sendData(JSON.stringify({ action: "clicked_start_earning", ts: Date.now() }));
+      } catch (e) {
+        alert("This page must be opened from Telegram to send data to the bot.");
+      }
+    });
+  </script>
+</body>
+</html>
